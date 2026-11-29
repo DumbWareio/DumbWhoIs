@@ -50,7 +50,7 @@ The application uses the following free services:
      - No API key required
   4. [InternetData](https://internetdata.io)
      - Third fallback service
-     - Country, timezone, currency, ASN and organization
+     - Country, timezone, currency, network and ASN with its name
      - No API key required ([terms](https://internetdata.io/terms#no-key))
 
 - **ASN Lookup**: [RIPEstat API](https://stat.ripe.net/docs/data-api/ripestat-data-api) + [PeeringDB](https://www.peeringdb.com/apidocs/)

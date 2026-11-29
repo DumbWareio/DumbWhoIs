@@ -284,7 +284,7 @@ const ipLookupServices = [
             timezone: data.location?.timezone,
             currency: data.location?.currency_code,
             currency_name: data.location?.currency_name,
-            org: data.company?.name || data.asn?.name,
+            org: data.asn?.name,
             asn: data.asn ? `AS${data.asn.asn}` : undefined,
             source: 'internetdata.io'
         })
