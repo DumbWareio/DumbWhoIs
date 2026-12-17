@@ -270,6 +270,32 @@ const ipLookupServices = [
             asn: data.connection.asn,
             source: 'ipwho.is'
         })
+    },
+    {
+        name: 'ip2location.io',
+        url: (ip) => `https://api.ip2location.io/?ip=${encodeURIComponent(ip)}`,
+        // Optional API key, sent as a Bearer token when IP2LOCATIONIO_API_KEY is set
+        headers: () => process.env.IP2LOCATIONIO_API_KEY
+            ? { Authorization: `Bearer ${process.env.IP2LOCATIONIO_API_KEY}` }
+            : {},
+        transform: (data) => ({
+            ip: data.ip,
+            version: data.ip && data.ip.includes(':') ? 'IPv6' : 'IPv4',
+            city: data.city_name,
+            region: data.region_name,
+            // IP2Location.io has no region code, and the page shows "(undefined)" for a missing one
+            region_code: '',
+            country_code: data.country_code,
+            country_name: data.country_name,
+            postal: data.zip_code,
+            latitude: data.latitude,
+            longitude: data.longitude,
+            // IP2Location.io returns a UTC offset such as "+08:00" instead of a zone name
+            timezone: data.time_zone ? `UTC${data.time_zone}` : data.time_zone,
+            org: data.as,
+            asn: data.asn ? `AS${data.asn}` : data.asn,
+            source: 'ip2location.io'
+        })
     }
 ];
 
@@ -429,7 +455,7 @@ async function tryIpLookup(ip) {
     for (const service of ipLookupServices) {
         try {
             console.log(`Trying IP lookup with ${service.name}...`);
-            const response = await http.get(service.url(cleanIp));
+            const response = await http.get(service.url(cleanIp), service.headers ? { headers: service.headers() } : undefined);
 
             // Check if the service returned an error (ipapi.co: error, ip-api.com: status 'fail', ipwho.is: success false)
             const data = response.data;
