@@ -48,6 +48,10 @@ The application uses the following free services:
      - Second fallback service
      - Free with no rate limits
      - No API key required
+  4. [IP2Location.io](https://www.ip2location.io)
+     - Third fallback service
+     - 1,000 lookups per day without a key
+     - Optional API key via `IP2LOCATIONIO_API_KEY`
 
 - **ASN Lookup**: [RIPEstat API](https://stat.ripe.net/docs/data-api/ripestat-data-api) + [PeeringDB](https://www.peeringdb.com/apidocs/)
   - RIPEstat provides ASN details and WHOIS information
@@ -156,6 +160,7 @@ Please note that some APIs used have rate limits:
 - ipapi.co: 1000 requests per day (free tier)
 - ip-api.com: 45 requests per minute
 - ipwho.is: No rate limits
+- IP2Location.io: 1,000 lookups per day without a key, 50,000 per month with a free key
 - RIPEstat: No strict rate limits (fair use policy)
 - PeeringDB: No strict rate limits (fair use policy)
 
